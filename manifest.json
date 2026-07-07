@@ -1,0 +1,13 @@
+{
+  "name": "Six-Day Reset — Beginner Fat-Loss & Shape Program",
+  "short_name": "Six-Day Reset",
+  "description": "Powered by Irshad HimZan (c) 2026",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#15140F",
+  "theme_color": "#15140F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

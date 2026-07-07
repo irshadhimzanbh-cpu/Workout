@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SIX-DAY RESET — Beginner Fat-Loss & Shape Program</title>
+
+<!-- Add to Home Screen (iOS Safari) -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Six-Day Reset">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#15140F">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Six-Day Reset">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#15140F;
+    --bg-2:#0F0E0A;
+    --surface:#211E17;
+    --surface-2:#2A261C;
+    --line:#3A3527;
+    --tape:#D9FF3D;
+    --effort:#FF4438;
+    --text:#F3F1E7;
+    --muted:#948F79;
+    --muted-2:#5E5A47;
+    --font-display:'Anton', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% 0%, #201D14 0%, transparent 45%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .shell{max-width:920px;margin:0 auto;padding:28px 20px 80px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
+    border-radius:4px;
+    padding:32px 26px 26px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:22px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(-45deg, rgba(217,255,61,0.035) 0 10px, transparent 10px 20px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--tape);
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:10px;
+  }
+  .eyebrow .dot{width:7px;height:7px;background:var(--effort);border-radius:50%;box-shadow:0 0 8px var(--effort);}
+  h1{
+    font-family:var(--font-display);
+    font-weight:400;
+    font-size:clamp(38px, 7vw, 58px);
+    line-height:0.92;
+    letter-spacing:.01em;
+    margin:0 0 14px;
+    color:var(--text);
+  }
+  h1 span{color:var(--tape);}
+  .hero p{
+    max-width:56ch;
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.55;
+    margin:0 0 20px;
+  }
+  .stat-row{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .stat{
+    background:var(--surface);
+    padding:12px 14px;
+  }
+  .stat .n{font-family:var(--font-mono);font-size:20px;color:var(--tape);font-weight:600;}
+  .stat .l{font-family:var(--font-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px;}
+  @media (max-width:640px){ .stat-row{grid-template-columns:repeat(2,1fr);} }
+
+  /* ---------- DAY TABS (locker tags) ---------- */
+  .tabs{
+    display:flex; gap:8px; overflow-x:auto;
+    padding:4px 2px 18px;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{
+    flex:0 0 auto;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.06em;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:10px 14px;
+    border-radius:3px;
+    cursor:pointer;
+    text-align:left;
+    min-width:96px;
+    transition:border-color .15s, color .15s, background .15s;
+  }
+  .tab b{display:block;font-family:var(--font-display);font-size:20px;color:var(--text);font-weight:400;letter-spacing:0;}
+  .tab .foc{display:block;text-transform:uppercase;margin-top:2px;}
+  .tab.active{border-color:var(--tape); background:var(--surface-2); color:var(--tape);}
+  .tab.active b{color:var(--tape);}
+  .tab.rest{opacity:.7;}
+
+  /* ---------- DAY PANEL ---------- */
+  .panel{
+    border:1px solid var(--line);
+    background:var(--surface);
+    border-radius:4px;
+    padding:24px;
+  }
+  .panel-head{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px;
+    flex-wrap:wrap;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:18px;
+    margin-bottom:18px;
+  }
+  .panel-head h2{
+    font-family:var(--font-display); font-weight:400;
+    font-size:30px; margin:0 0 6px; color:var(--text);
+  }
+  .tag-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .tag{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--bg);
+    background:var(--tape); padding:4px 9px; border-radius:2px; font-weight:600;
+  }
+  .tag.alt{background:transparent;border:1px solid var(--muted-2);color:var(--muted);}
+
+  .timer-box{
+    font-family:var(--font-mono);
+    text-align:center;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:12px 18px;
+    min-width:150px;
+  }
+  .timer-box .clock{font-size:30px; color:var(--tape); font-weight:600; letter-spacing:.02em;}
+  .timer-box .clock.done{color:var(--effort);}
+  .timer-btns{display:flex; gap:6px; margin-top:8px; justify-content:center;}
+  .tbtn{
+    font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:.06em;
+    background:none; border:1px solid var(--muted-2); color:var(--muted);
+    padding:5px 9px; border-radius:2px; cursor:pointer;
+  }
+  .tbtn:hover{border-color:var(--tape); color:var(--tape);}
+
+  h3.section-title{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--muted);
+    margin:22px 0 10px; display:flex; align-items:center; gap:10px;
+  }
+  h3.section-title::after{content:"";flex:1;height:1px;background:var(--line);}
+
+  .warm-list{margin:0; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:8px;}
+  .warm-list li{
+    font-size:13px; color:var(--muted); background:var(--bg-2);
+    border:1px solid var(--line); padding:7px 11px; border-radius:3px;
+  }
+  .warm-item{display:flex; align-items:center; gap:8px;}
+  .warm-play-btn{
+    flex:none; width:20px; height:20px; border-radius:50%; border:none;
+    background:var(--tape); color:var(--bg); font-size:9px; line-height:1;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    padding:0 0 0 1px;
+  }
+  .warm-play-btn:hover{background:#c3e836;}
+  .warm-play-btn.active{background:var(--effort); color:#fff;}
+  .warm-video{
+    grid-column:1/-1; margin:10px 0 4px; border-radius:4px; overflow:hidden;
+    border:1px solid var(--line); display:none; background:#000;
+  }
+  .warm-video.open{display:block;}
+  .warm-video iframe{width:100%; aspect-ratio:16/9; display:block; border:0;}
+
+  .progress-wrap{margin:14px 0 4px;}
+  .progress-track{height:6px; background:var(--bg-2); border-radius:3px; overflow:hidden; border:1px solid var(--line);}
+  .progress-fill{height:100%; background:var(--tape); width:0%; transition:width .25s;}
+  .progress-label{font-family:var(--font-mono); font-size:10.5px; color:var(--muted); margin-top:6px; letter-spacing:.05em;}
+
+  .ex-card{
+    display:grid;
+    grid-template-columns:34px 1fr auto;
+    gap:14px;
+    align-items:center;
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    transition:border-color .15s;
+  }
+  .ex-card.checked{border-color:var(--tape);}
+  .ex-card.checked .ex-name{color:var(--tape);}
+  .ex-num{font-family:var(--font-mono); font-size:13px; color:var(--muted-2); font-weight:600;}
+  .ex-name{font-weight:700; font-size:15px; margin:0 0 6px;}
+  .ex-meta{display:flex; flex-wrap:wrap; gap:6px 10px; font-family:var(--font-mono); font-size:11.5px; color:var(--muted);}
+  .ex-meta b{color:var(--text); font-weight:600;}
+  .ex-actions{display:flex; flex-direction:column; align-items:flex-end; gap:8px;}
+  .watch-btn{
+    font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    color:var(--bg); background:var(--tape); border:none; padding:6px 10px; border-radius:2px;
+    text-decoration:none; white-space:nowrap; font-weight:700; cursor:pointer;
+    display:inline-flex; align-items:center; gap:5px;
+  }
+  .watch-btn:hover{background:#c3e836;}
+  .watch-btn.disabled{background:none; border:1px solid var(--muted-2); color:var(--muted); cursor:default;}
+  .ex-muscle{
+    font-family:var(--font-mono); font-size:10px; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--tape); margin:2px 0 5px; font-weight:600;
+  }
+  .ex-video{grid-column:1/-1; margin-top:12px; border-radius:4px; overflow:hidden; border:1px solid var(--line); display:none; background:#000;}
+  .ex-video.open{display:block;}
+  .ex-video iframe{width:100%; aspect-ratio:16/9; display:block; border:0;}
+  .day-muscles{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .day-muscles .tag{background:transparent; border:1px solid var(--tape); color:var(--tape);}
+  .check{
+    width:22px;height:22px; border:1.5px solid var(--muted-2); border-radius:3px;
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    background:var(--surface);
+  }
+  .check.on{background:var(--tape); border-color:var(--tape);}
+  .check svg{display:none; width:13px; height:13px;}
+  .check.on svg{display:block;}
+  @media (max-width:560px){
+    .ex-card{grid-template-columns:24px 1fr; grid-template-rows:auto auto;}
+    .ex-actions{grid-column:1/-1; flex-direction:row; justify-content:space-between; margin-top:6px;}
+  }
+
+  .rest-note{
+    border:1px dashed var(--line); border-radius:4px; padding:16px 18px;
+    color:var(--muted); font-size:13px; line-height:1.6;
+  }
+
+  /* ---------- TIPS FOOTER ---------- */
+  .tips{margin-top:22px; border:1px solid var(--line); background:var(--surface); border-radius:4px; padding:22px 24px;}
+  .tips h3{font-family:var(--font-display); font-weight:400; font-size:22px; margin:0 0 14px; color:var(--tape);}
+  .tips ul{margin:0; padding-left:18px; color:var(--muted); font-size:13.5px; line-height:1.7;}
+  .tips li b{color:var(--text);}
+  .disclaimer{margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); font-size:11.5px; color:var(--muted-2); line-height:1.6; font-family:var(--font-mono);}
+
+  .app-footer{
+    margin-top:26px; padding:16px 0 6px; text-align:center;
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.05em;
+    color:var(--muted-2);
+  }
+  .app-footer b{color:var(--muted); font-weight:600;}
+
+  /* ---------- OPENING SPLASH ---------- */
+  #splashScreen{
+    position:fixed; inset:0; z-index:9999;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(217,255,61,.10), transparent 55%),
+      linear-gradient(160deg, var(--bg-2), var(--bg) 60%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:32px; text-align:center;
+    transition:opacity .5s ease, visibility .5s ease;
+  }
+  #splashScreen.hide{opacity:0; visibility:hidden; pointer-events:none;}
+  .splash-mark{
+    width:76px; height:76px; border-radius:18px;
+    background:linear-gradient(145deg, var(--surface-2), var(--bg-2));
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-size:30px; color:var(--tape);
+    letter-spacing:.02em; margin-bottom:22px;
+    box-shadow:0 0 0 1px rgba(217,255,61,.08), 0 14px 30px -10px rgba(0,0,0,.6);
+  }
+  .splash-tag{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:.16em;
+    color:var(--muted-2); text-transform:uppercase; margin-bottom:18px;
+  }
+  .splash-quote{
+    font-family:var(--font-display); font-weight:400; font-size:22px;
+    line-height:1.35; color:var(--text); max-width:340px; margin:0 0 10px;
+  }
+  .splash-quote span{color:var(--tape);}
+  .splash-author{
+    font-family:var(--font-mono); font-size:11px; color:var(--muted);
+    letter-spacing:.05em; margin-bottom:34px;
+  }
+  .splash-loader{width:120px; height:3px; border-radius:2px; background:var(--line); overflow:hidden;}
+  .splash-loader .bar{width:0%; height:100%; background:var(--tape); animation:splashLoad 1.6s ease-in-out forwards;}
+  @keyframes splashLoad{ to{width:100%;} }
+  .splash-skip{
+    position:absolute; bottom:26px; font-family:var(--font-mono); font-size:11px;
+    color:var(--muted-2); background:none; border:none; letter-spacing:.05em;
+    text-transform:uppercase; cursor:pointer; padding:8px;
+  }
+</style>
+</head>
+<body>
+
+<div id="splashScreen">
+  <div class="splash-mark">IH</div>
+  <div class="splash-tag">Six-Day Reset</div>
+  <p class="splash-quote" id="splashQuote">Loading…</p>
+  <div class="splash-author" id="splashAuthor"></div>
+  <div class="splash-loader"><div class="bar"></div></div>
+  <button class="splash-skip" id="splashSkip">Tap to continue</button>
+</div>
+
+<div class="shell">
+
+  <div class="hero">
+    <div class="eyebrow"><span class="dot"></span>BEGINNER PROGRAM · WEIGHT LOSS &amp; BODY SHAPE</div>
+    <h1>SIX-DAY <span>RESET</span></h1>
+    <p>A 40-minute-a-day, six-day training split built for a first-time gym-goer: full-body strength to build shape, HIIT and steady cardio to burn fat, and a clear rep/weight/rest number for every single move. Each day shows the muscles it targets, and every exercise has a form video that plays right in the page. Legs are trained last in the week, right before your rest day, so they get the most recovery time. Tap a day, tick off each exercise, and run the built-in session clock.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="n">40</div><div class="l">Min / Session</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">Days / Week</div></div>
+      <div class="stat"><div class="n">1</div><div class="l">Rest Day</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Experience Needed</div></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs"></div>
+  <div class="panel" id="panel"></div>
+
+  <div class="tips">
+    <h3>How to actually lose weight &amp; shape up on this plan</h3>
+    <ul>
+      <li><b>Small calorie deficit.</b> Training burns fuel, but shape change happens with food too — aim to eat slightly less than you burn, not drastically less.</li>
+      <li><b>Progressive overload.</b> When every set of an exercise feels easy at the top of its rep range, add the smallest available weight increase (usually 1–2.5 kg) next session.</li>
+      <li><b>Protein + sleep.</b> Aim for a protein source at each meal and 7–9 hours of sleep — this is what lets muscle shape show up while you lose fat.</li>
+      <li><b>Form before load.</b> Every exercise has a "Watch form" button — use it before your first attempt at anything unfamiliar.</li>
+      <li><b>Consistency beats intensity.</b> Six lighter, doable sessions beat two brutal ones you dread. Adjust reps down if a day feels too hard — just show up.</li>
+    </ul>
+    <div class="disclaimer">This is general fitness guidance, not medical advice. Check with a doctor before starting a new exercise program, especially with any existing injury or health condition. Stop any movement that causes sharp or joint pain.</div>
+  </div>
+
+  <div class="app-footer">Powered by <b>Irshad HimZan</b> &copy; 2026</div>
+
+</div>
+
+<script>
+/* ---------- OPENING SPLASH: daily motivational quote ---------- */
+const MOTIVATION_QUOTES = [
+  { text: "The only <span>bad workout</span> is the one that didn't happen.", author: "— Show up anyway" },
+  { text: "Small reps. <span>Every day.</span> That's the whole secret.", author: "— Consistency wins" },
+  { text: "You don't have to be extreme, <span>just consistent.</span>", author: "— Six-Day Reset" },
+  { text: "Discipline is choosing between what you want <span>now</span> and what you want <span>most.</span>", author: "— Keep going" },
+  { text: "Your body can stand almost anything. <span>It's your mind you have to convince.</span>", author: "— One rep at a time" },
+  { text: "Progress, not perfection. <span>Show up today.</span>", author: "— Six-Day Reset" },
+  { text: "The pain of discipline is <span>far lighter</span> than the pain of regret.", author: "— Train today" },
+  { text: "Every workout is a <span>deposit</span> into the body you're building.", author: "— Keep depositing" },
+  { text: "You're not tired, you're just <span>not warmed up yet.</span>", author: "— Let's move" },
+  { text: "Fall in love with the <span>process,</span> and the results will chase you.", author: "— Six-Day Reset" },
+  { text: "Strong is the new currency. <span>Start earning.</span>", author: "— Day by day" },
+  { text: "It never gets easier, <span>you just get stronger.</span>", author: "— Push through" },
+  { text: "A little progress each day adds up to <span>big results.</span>", author: "— Stay the course" },
+  { text: "Sweat is just <span>fat crying.</span> Let's make it cry today.", author: "— Six-Day Reset" }
+];
+(function initSplash(){
+  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0)) / 864e5);
+  const q = MOTIVATION_QUOTES[dayOfYear % MOTIVATION_QUOTES.length];
+  const quoteEl = document.getElementById('splashQuote');
+  const authorEl = document.getElementById('splashAuthor');
+  if(quoteEl) quoteEl.innerHTML = q.text;
+  if(authorEl) authorEl.textContent = q.author;
+
+  const splash = document.getElementById('splashScreen');
+  const skipBtn = document.getElementById('splashSkip');
+  const dismiss = () => splash && splash.classList.add('hide');
+  if(skipBtn) skipBtn.onclick = dismiss;
+  if(splash) splash.addEventListener('click', (e) => { if(e.target === splash) dismiss(); });
+  setTimeout(dismiss, 2600);
+})();
+
+const YT = (q) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " proper form tutorial beginner");
+const VID = (id) => `https://www.youtube-nocookie.com/embed/${id}?rel=0`;
+
+const DAYS = [
+  {
+    id:1, tag:"DAY 1", focus:"FULL BODY — STRENGTH A", kcal:"~260–320 kcal",
+    muscles:["Quads","Glutes","Back","Core"],
+    warmup:[
+      {name:"5 min brisk walk or march in place", video:"QilgMPG7OaA"},
+      {name:"Arm circles ×10 each way", video:"tYo5ghpLksg"},
+      {name:"Bodyweight squats ×10", video:"DlS-GAF8Edg"},
+      {name:"Hip circles ×10 each way", video:"qkrJXGVj_OQ"}
+    ],
+    main:[
+      {name:"Bodyweight Squat", muscle:"Quads · Glutes", sets:"3", reps:"12–15", weight:"Bodyweight", rest:"45s", note:"Feet shoulder-width, chest up", video:"DlS-GAF8Edg"},
+      {name:"Push-Up (knees down if needed)", muscle:"Chest · Triceps", sets:"3", reps:"8–12", weight:"Bodyweight", rest:"45s", note:"Full range, elbows ~45°", video:"WDIpL0pjun0"},
+      {name:"Dumbbell Bent-Over Row", muscle:"Back · Biceps", sets:"3", reps:"12", weight:"3–8 kg / hand", rest:"45s", note:"Flat back, squeeze shoulder blades", video:"c-gt-zzoa_A"},
+      {name:"Glute Bridge", muscle:"Glutes · Hamstrings", sets:"3", reps:"15", weight:"Bodyweight", rest:"45s", note:"Squeeze glutes at the top, pause 1s", video:"nuapk_-Q2BI"},
+      {name:"Plank Hold", muscle:"Core", sets:"3", reps:"20–30 sec", weight:"Bodyweight", rest:"45s", note:"Straight line head to heels", video:"A2b2EmIg0dA"}
+    ],
+    circuitNote:"Do all 5 moves back-to-back as one round, then repeat for 3 total rounds.",
+    cooldown:["Standing quad stretch ×20s/side","Child's pose ×30s","Chest doorway stretch ×20s/side"]
+  },
+  {
+    id:2, tag:"DAY 2", focus:"CARDIO + CORE (HIIT)", kcal:"~300–380 kcal",
+    muscles:["Cardio","Core","Obliques"],
+    warmup:[
+      {name:"March/jog in place – 2 min", video:"QilgMPG7OaA"},
+      {name:"Arm swings ×10", video:"dqGhldSMYP8"},
+      {name:"Bodyweight squats ×10", video:"DlS-GAF8Edg"},
+      {name:"Standing side bends ×10", video:"fHyCshP7U1Y"}
+    ],
+    main:[
+      {name:"Jumping Jacks", muscle:"Cardio · Full Body", sets:"4", reps:"30 sec work", weight:"Bodyweight", rest:"15s", note:"Low-impact: step side to side instead", video:"DSa8jU_ON3c"},
+      {name:"Mountain Climbers", muscle:"Core · Cardio", sets:"4", reps:"30 sec work", weight:"Bodyweight", rest:"15s", note:"Keep hips low and level", video:"T_wklpceqmg"},
+      {name:"High Knees", muscle:"Cardio · Hip Flexors", sets:"4", reps:"30 sec work", weight:"Bodyweight", rest:"15s", note:"Drive knees to hip height", video:"DSa8jU_ON3c"},
+      {name:"Bicycle Crunch", muscle:"Obliques · Abs", sets:"4", reps:"30 sec work", weight:"Bodyweight", rest:"15s", note:"Slow and controlled beats fast and sloppy", video:"6mXfejl7ERk"},
+      {name:"Squat-to-Reach (or Squat Jump)", muscle:"Quads · Glutes · Cardio", sets:"4", reps:"30 sec work", weight:"Bodyweight", rest:"15s", note:"Land soft, knees tracking over toes", video:"tZSYZdtbONc"},
+      {name:"Russian Twist", muscle:"Obliques", sets:"4", reps:"30 sec work", weight:"Bodyweight (or light DB)", rest:"15s", note:"Lean back to ~45°, rotate from the ribs", video:"JyUqwkVpsi8"}
+    ],
+    circuitNote:"Work 30 sec, rest 15 sec, move straight to the next exercise. One full lap of all 6 = 1 round. Complete 4 rounds; rest 90 sec between rounds.",
+    cooldown:["Forward fold stretch ×30s","Seated figure-4 stretch ×20s/side","Deep breathing – 1 min"]
+  },
+  {
+    id:3, tag:"DAY 3", focus:"UPPER BODY SHAPE", kcal:"~230–290 kcal",
+    muscles:["Shoulders","Arms","Chest","Back"],
+    warmup:[
+      {name:"Arm circles ×10 each way", video:"tYo5ghpLksg"},
+      {name:"Band-free shoulder rolls ×10", video:"X7NtgY9kCCM"},
+      {name:"Push-up to downward dog ×6", video:"-QIyk2ZDYtI"}
+    ],
+    main:[
+      {name:"Dumbbell Shoulder Press", muscle:"Shoulders", sets:"3", reps:"10–12", weight:"3–6 kg / hand", rest:"60s", note:"Press straight up, avoid arching lower back", video:"guW_ENwLOMI"},
+      {name:"Dumbbell Bicep Curl", muscle:"Biceps", sets:"3", reps:"12", weight:"3–6 kg / hand", rest:"45s", note:"Elbows pinned to sides", video:"6DeLZ6cbgWQ"},
+      {name:"Bench/Chair Tricep Dip", muscle:"Triceps", sets:"3", reps:"10–12", weight:"Bodyweight", rest:"45s", note:"Bend knees to make it easier if needed", video:"AWz_7B1cch0"},
+      {name:"Incline Push-Up", muscle:"Chest · Triceps", sets:"3", reps:"10–12", weight:"Bodyweight", rest:"45s", note:"Hands on a sturdy bench or step", video:"0JUrOH--Kdk"},
+      {name:"Superman Hold", muscle:"Lower Back", sets:"3", reps:"15 (or 20s hold)", weight:"Bodyweight", rest:"45s", note:"Lift chest and legs together, squeeze", video:"z6PJMT2y8GQ"}
+    ],
+    circuitNote:"Complete all sets of one exercise before moving to the next (standard sets, not a circuit).",
+    cooldown:["Overhead triceps stretch ×20s/side","Cross-body shoulder stretch ×20s/side","Cat-cow ×8 reps"]
+  },
+  {
+    id:4, tag:"DAY 4", focus:"CARDIO + CORE (STEADY)", kcal:"~250–330 kcal",
+    muscles:["Cardio","Core"],
+    warmup:[
+      {name:"2 min easy walk or march to raise heart rate", video:"QilgMPG7OaA"}
+    ],
+    main:[
+      {name:"Steady Cardio (walk / cycle / jump rope)", muscle:"Cardio", sets:"1", reps:"20 minutes", weight:"—", rest:"—", note:"Keep a pace where you can talk in short sentences"},
+      {name:"Crunch", muscle:"Abs", sets:"3", reps:"15", weight:"Bodyweight", rest:"30s", note:"Exhale as you curl up", video:"M6yAoJJQvGY"},
+      {name:"Leg Raise", muscle:"Lower Abs", sets:"3", reps:"12", weight:"Bodyweight", rest:"30s", note:"Keep lower back pressed to the floor", video:"RRxM0jc7ZQA"},
+      {name:"Plank to Down-Dog", muscle:"Core · Shoulders", sets:"3", reps:"10", weight:"Bodyweight", rest:"30s", note:"Push hips up and back each rep", video:"yTuUkU9GT_g"},
+      {name:"Bird Dog", muscle:"Core · Glutes", sets:"3", reps:"12 / side", weight:"Bodyweight", rest:"30s", note:"Extend opposite arm and leg, hold 1s", video:"ZdAHe9_HeEw"}
+    ],
+    circuitNote:"Cardio block first, then complete all sets of one core exercise before moving to the next.",
+    cooldown:["Forward fold stretch ×30s","Kneeling hip flexor stretch ×20s/side","Deep breathing – 1 min"]
+  },
+  {
+    id:5, tag:"DAY 5", focus:"FULL BODY — STRENGTH B", kcal:"~260–320 kcal",
+    muscles:["Full Body","Shoulders","Glutes","Core"],
+    warmup:[
+      {name:"5 min brisk walk or march in place", video:"QilgMPG7OaA"},
+      {name:"Bodyweight squats ×10", video:"DlS-GAF8Edg"},
+      {name:"Arm circles ×10 each way", video:"tYo5ghpLksg"}
+    ],
+    main:[
+      {name:"Dumbbell Deadlift", muscle:"Hamstrings · Glutes · Back", sets:"3", reps:"12", weight:"6–12 kg / hand", rest:"60s", note:"Flat back, push hips back first", video:"Ipi8_vz8_z0"},
+      {name:"Push-Up (knees down if needed)", muscle:"Chest · Triceps", sets:"3", reps:"10–12", weight:"Bodyweight", rest:"45s", note:"Full range, controlled tempo", video:"WDIpL0pjun0"},
+      {name:"Dumbbell Lateral Raise", muscle:"Shoulders", sets:"3", reps:"12", weight:"2–4 kg / hand", rest:"45s", note:"Raise to shoulder height, soft elbows", video:"Y29xKcze8Ik"},
+      {name:"Step-Up (bench or sturdy step)", muscle:"Quads · Glutes", sets:"3", reps:"10 / leg", weight:"Bodyweight", rest:"45s", note:"Drive through the whole foot", video:"aKj-6hgiViA"},
+      {name:"Side Plank", muscle:"Obliques · Core", sets:"3", reps:"20 sec / side", weight:"Bodyweight", rest:"45s", note:"Stack hips, keep body in one line", video:"sH5PiIUjDW8"}
+    ],
+    circuitNote:"Do all 5 moves back-to-back as one round, then repeat for 3 total rounds.",
+    cooldown:["Hip flexor stretch ×20s/side","Shoulder cross-body stretch ×20s/side","Child's pose ×30s"]
+  },
+  {
+    id:6, tag:"DAY 6", focus:"LOWER BODY & GLUTES", kcal:"~280–340 kcal",
+    muscles:["Quads","Hamstrings","Glutes","Calves"],
+    lastBeforeRest:true,
+    warmup:[
+      {name:"Bodyweight squats ×10", video:"DlS-GAF8Edg"},
+      {name:"Walking leg swings ×10/leg", video:"gBzC7JVHFM0"},
+      {name:"Glute bridges ×10", video:"nuapk_-Q2BI"}
+    ],
+    main:[
+      {name:"Dumbbell Goblet Squat", muscle:"Quads · Glutes", sets:"3", reps:"12–15", weight:"5–10 kg (one DB)", rest:"60s", note:"Hold weight at chest, sit hips back", video:"CkFzgR55gho"},
+      {name:"Walking Lunge", muscle:"Quads · Glutes · Hamstrings", sets:"3", reps:"10 / leg", weight:"Bodyweight or 2–4 kg/hand", rest:"60s", note:"Front knee tracks over ankle", video:"I_rMQRrwseI"},
+      {name:"Dumbbell Romanian Deadlift", muscle:"Hamstrings · Glutes", sets:"3", reps:"12", weight:"4–8 kg / hand", rest:"60s", note:"Hinge at hips, soft knees, flat back", video:"aa57T45iFSE"},
+      {name:"Single-Leg Glute Bridge", muscle:"Glutes", sets:"3", reps:"12 / leg", weight:"Bodyweight", rest:"45s", note:"Keep hips square, don't let them tilt", video:"VUl8R0kn6v4"},
+      {name:"Standing Calf Raise", muscle:"Calves", sets:"3", reps:"20", weight:"Bodyweight", rest:"30s", note:"Rise slow, pause at the top", video:"KRJIKsY02nE"}
+    ],
+    circuitNote:"Complete all sets of one exercise before moving to the next (standard sets, not a circuit). Legs go last in the week, right before your rest day, so they get the most recovery time.",
+    cooldown:["Standing quad stretch ×20s/side","Seated hamstring stretch ×20s/side","Calf wall stretch ×20s/side"]
+  }
+];
+
+const state = {};
+DAYS.forEach(d => state[d.id] = { checked: new Array(d.main.length).fill(false), timer:{secs:40*60, running:false, interval:null} });
+let activeDay = 1;
+
+const tabsEl = document.getElementById('tabs');
+const panelEl = document.getElementById('panel');
+
+function buildTabs(){
+  tabsEl.innerHTML = '';
+  DAYS.forEach(d => {
+    const t = document.createElement('button');
+    t.className = 'tab' + (d.id===activeDay ? ' active' : '');
+    t.innerHTML = `<b>${d.tag}</b><span class="foc">${d.focus.split(' — ')[0].split(' (')[0]}</span>`;
+    t.onclick = () => { activeDay = d.id; buildTabs(); renderPanel(); };
+    tabsEl.appendChild(t);
+  });
+  const restTab = document.createElement('div');
+  restTab.className = 'tab rest';
+  restTab.innerHTML = `<b>DAY 7</b><span class="foc">Rest / Mobility</span>`;
+  tabsEl.appendChild(restTab);
+}
+
+function fmt(secs){
+  const m = Math.floor(secs/60).toString().padStart(2,'0');
+  const s = (secs%60).toString().padStart(2,'0');
+  return m+':'+s;
+}
+
+function renderPanel(){
+  const d = DAYS.find(x => x.id === activeDay);
+  const st = state[d.id];
+
+  const checkedCount = st.checked.filter(Boolean).length;
+  const pct = Math.round((checkedCount / d.main.length) * 100);
+
+  panelEl.innerHTML = `
+    <div class="panel-head">
+      <div>
+        <h2>${d.tag} — ${d.focus.split(' — ')[1] || d.focus}</h2>
+        <div class="tag-row">
+          <span class="tag">${d.kcal}</span>
+          <span class="tag alt">40 min total</span>
+          <span class="tag alt">${d.main.length} exercises</span>
+          ${d.lastBeforeRest ? '<span class="tag alt">Rest day next →</span>' : ''}
+        </div>
+        <div class="day-muscles">${d.muscles.map(m=>`<span class="tag">${m}</span>`).join('')}</div>
+      </div>
+      <div class="timer-box">
+        <div class="clock" id="clock">${fmt(st.timer.secs)}</div>
+        <div class="timer-btns">
+          <button class="tbtn" id="startBtn">${st.timer.running ? 'Pause' : 'Start'}</button>
+          <button class="tbtn" id="resetBtn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-title">Warm-up · 5 min</h3>
+    <ul class="warm-list" id="warmList">
+      ${d.warmup.map((w,i)=>`
+        <li class="warm-item">
+          <span>${w.name}</span>
+          ${w.video ? `<button class="warm-play-btn" data-wplay="${i}" aria-label="Preview ${w.name}">▶</button>` : ''}
+        </li>
+      `).join('')}
+    </ul>
+    <div class="warm-video" id="warmVideo"></div>
+
+    <h3 class="section-title">Main circuit · ~30 min</h3>
+    <div class="rest-note" style="margin-bottom:14px;">${d.circuitNote}</div>
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progFill" style="width:${pct}%"></div></div>
+      <div class="progress-label" id="progLabel">${checkedCount} / ${d.main.length} EXERCISES LOGGED</div>
+    </div>
+    <div id="exList">
+      ${d.main.map((ex,i)=>`
+        <div class="ex-card ${st.checked[i] ? 'checked' : ''}" data-i="${i}">
+          <div class="ex-num">${(i+1).toString().padStart(2,'0')}</div>
+          <div>
+            <p class="ex-name">${ex.name}</p>
+            <div class="ex-muscle">${ex.muscle}</div>
+            <div class="ex-meta">
+              <span><b>${ex.sets}</b> sets</span>
+              <span>×</span>
+              <span><b>${ex.reps}</b></span>
+              <span>·</span>
+              <span><b>${ex.weight}</b></span>
+              <span>·</span>
+              <span>rest <b>${ex.rest}</b></span>
+            </div>
+            <div class="ex-meta" style="margin-top:4px;color:var(--muted-2);">${ex.note}</div>
+          </div>
+          <div class="ex-actions">
+            ${ex.video
+              ? `<button class="watch-btn" data-play="${i}">▶ Watch form</button>`
+              : `<a class="watch-btn" href="${YT(ex.name)}" target="_blank" rel="noopener">🔍 Find form video</a>`}
+            <div class="check ${st.checked[i] ? 'on' : ''}" data-check="${i}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#15140F" stroke-width="3"><path d="M4 12l6 6L20 6"/></svg>
+            </div>
+          </div>
+          ${ex.video ? `<div class="ex-video" id="video-${i}"></div>` : ''}
+        </div>
+      `).join('')}
+    </div>
+
+    <h3 class="section-title">Cool-down · 5 min</h3>
+    <ul class="warm-list">${d.cooldown.map(w=>`<li>${w}</li>`).join('')}</ul>
+  `;
+
+  document.querySelectorAll('[data-check]').forEach(el=>{
+    el.onclick = () => {
+      const i = +el.dataset.check;
+      st.checked[i] = !st.checked[i];
+      renderPanel();
+    };
+  });
+
+  document.querySelectorAll('[data-play]').forEach(el=>{
+    el.onclick = () => {
+      const i = +el.dataset.play;
+      const ex = d.main[i];
+      const box = document.getElementById(`video-${i}`);
+      const isOpen = box.classList.contains('open');
+      // close any other open video first
+      document.querySelectorAll('.ex-video.open').forEach(v => { v.classList.remove('open'); v.innerHTML=''; });
+      if(!isOpen){
+        box.innerHTML = `<iframe src="${VID(ex.video)}" title="${ex.name} form video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        box.classList.add('open');
+      }
+    };
+  });
+
+  document.querySelectorAll('[data-wplay]').forEach(el=>{
+    el.onclick = () => {
+      const i = +el.dataset.wplay;
+      const w = d.warmup[i];
+      const box = document.getElementById('warmVideo');
+      const wasOpenFor = box.dataset.openFor;
+      box.classList.remove('open');
+      box.innerHTML = '';
+      delete box.dataset.openFor;
+      document.querySelectorAll('.warm-play-btn.active').forEach(b=>b.classList.remove('active'));
+      if(wasOpenFor !== String(i)){
+        box.innerHTML = `<iframe src="${VID(w.video)}" title="${w.name} preview video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        box.classList.add('open');
+        box.dataset.openFor = String(i);
+        el.classList.add('active');
+      }
+    };
+  });
+
+  document.getElementById('startBtn').onclick = () => toggleTimer(d.id);
+  document.getElementById('resetBtn').onclick = () => resetTimer(d.id);
+}
+
+function toggleTimer(dayId){
+  const st = state[dayId];
+  if(st.timer.running){
+    clearInterval(st.timer.interval);
+    st.timer.running = false;
+  } else {
+    st.timer.running = true;
+    st.timer.interval = setInterval(()=>{
+      if(st.timer.secs > 0){
+        st.timer.secs--;
+        const clockEl = document.getElementById('clock');
+        if(clockEl) clockEl.textContent = fmt(st.timer.secs);
+      } else {
+        clearInterval(st.timer.interval);
+        st.timer.running = false;
+        const clockEl = document.getElementById('clock');
+        if(clockEl) clockEl.classList.add('done');
+        const btn = document.getElementById('startBtn');
+        if(btn) btn.textContent = 'Start';
+      }
+    }, 1000);
+  }
+  const btn = document.getElementById('startBtn');
+  if(btn) btn.textContent = st.timer.running ? 'Pause' : 'Start';
+}
+
+function resetTimer(dayId){
+  const st = state[dayId];
+  clearInterval(st.timer.interval);
+  st.timer.running = false;
+  st.timer.secs = 40*60;
+  renderPanel();
+}
+
+buildTabs();
+renderPanel();
+</script>
+</body>
+</html>
